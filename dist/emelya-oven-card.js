@@ -76,7 +76,6 @@ class EmelyaOvenCard extends LitElement {
           }
           this.power = newPower;
         }
-        // не return - даём temp и timer обновиться
       } else {
         this.power = newPower;
       }
@@ -313,7 +312,7 @@ class EmelyaOvenCard extends LitElement {
     } else if (["sensor", "binary_sensor"].includes(domain)) {
       console.warn("emelya-oven: power entity is read-only:", entity);
       this._expectedPower = null;
-      this.power = !newPower; // откатываем оптимистичный апдейт
+      this.power = !newPower; 
       return;
     } else {
       console.warn("Неизвестный домен для power:", domain);
@@ -686,7 +685,7 @@ class EmelyaOvenCardEditor extends LitElement {
     return file;
   }
 
-  /* ── Загрузка файла ── */
+  /* Загрузка файла */
 
   async _uploadFile(file) {
     if (!file.type.startsWith("image/")) {
